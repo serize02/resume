@@ -13,9 +13,17 @@
 
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+% \usepackage[hidelinks]{hyperref}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
 
 % -------------------- GENERAL SETTINGS --------------------
 
@@ -56,13 +64,13 @@
     \begin{center}
         #1
         \quad | \quad
-        \href{mailto:#2}{#2}
+        \href{mailto:#2}{\underline{#2}}
         \quad | \quad
         #3
         \quad | \quad
-        \href{#4}{linkedin}
+        \href{#4}{\underline{LinkedIn}}
         \quad | \quad
-        \href{#5}{github}
+        \href{#5}{\underline{GitHub}}
     \end{center}
     \vspace{8pt}
 }
@@ -144,7 +152,7 @@
     \item Built a left ventricle ejection fraction estimator for pediatric echocardiograms that combines a segmentation backbone 2D U-Net architecture with a ResNet50 encoder pretrained on ImageNet, 
     the area-length method for volume estimation and a Gradient Boosting regressor as a residual model to mitigate side-effects of segmentation outliers and ventricular motion inconsistencies across independent frame-level estimates;
     achieved MAE 4.69 with dice and IoU scores of 0.917 and 0.847 vs baseline 6.42.
-    \item Published in \textit{Applied Computer Sciences in Engineering Part 2}, 12th Workshop in Engineering Applications (WEA 2025), Springer. \href{https://link.springer.com/chapter/10.1007/978-3-032-08206-0_23}{LINK}
+    \item Published in \textit{Applied Computer Sciences in Engineering Part 2}, 12th Workshop in Engineering Applications (WEA 2025), Springer. \href{https://link.springer.com/chapter/10.1007/978-3-032-08206-0_23}{\underline{Heuristic-Boosted Ejection Fraction Estimation from 2D U-Net Segmentation}}
 \end{itemize}
 
 % -------------------- EDUCATION --------------------
