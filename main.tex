@@ -1,0 +1,188 @@
+% !TEX program = pdflatex
+
+\documentclass[10.5pt]{article}
+
+% -------------------- PACKAGES --------------------
+
+\usepackage[
+    left=0.65in,
+    right=0.65in,
+    top=0.55in,
+    bottom=0.55in
+]{geometry}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% -------------------- GENERAL SETTINGS --------------------
+
+\pagenumbering{gobble}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\setlist[itemize]{
+    leftmargin=1.35em,
+    itemsep=2pt,
+    topsep=2pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\titleformat{\section}
+    {\normalsize\bfseries\uppercase}
+    {}
+    {0em}
+    {}
+    [\titlerule]
+
+\titlespacing*{\section}
+    {0pt}
+    {13pt}
+    {7pt}
+
+% -------------------- CUSTOM COMMANDS --------------------
+
+\newcommand{\resumeName}[1]{
+    \begin{center}
+        {\huge \textbf{#1}}
+    \end{center}
+    \vspace{-4pt}
+}
+
+\newcommand{\resumeContact}[5]{
+    \begin{center}
+        #1
+        \quad | \quad
+        \href{mailto:#2}{#2}
+        \quad | \quad
+        #3
+        \quad | \quad
+        \href{#4}{linkedin}
+        \quad | \quad
+        \href{#5}{github}
+    \end{center}
+    \vspace{8pt}
+}
+
+\newcommand{\resumeSummary}[1]{
+    \textit{#1}
+    \vspace{10pt}
+}
+
+\newcommand{\skillRow}[2]{
+    \textit{#1:} #2 \\[-1pt]
+}
+
+\newcommand{\experienceEntry}[4]{
+    \textbf{#1}
+    \hfill
+    #2 \\[-1pt]
+    \textit{\textbf{#3}}
+    \hfill
+    \textit{#4}
+}
+
+\newcommand{\projectEntry}[3]{
+    \textbf{#1}
+    \ifx&#2&
+    \else
+        \href{#2}{(#3)}
+    \fi
+}
+
+% -------------------- DOCUMENT --------------------
+
+\begin{document}
+
+% -------------------- HEADER --------------------
+
+\resumeName{ERNESTO DAVID SERIZE PORTELA}
+
+\resumeContact
+{Bremen, Germany}
+{ernestoserize@gmail.com}
+{+49 177 1705433}
+{https://www.linkedin.com/in/ernesto-serize-19253a299}
+{https://github.com/serize02}
+% -------------------- SKILLS --------------------
+
+\section*{Skills}
+
+\skillRow{Languages}{Python, C/C++, Kotlin, Java, SQL}
+\skillRow{Tools \& Frameworks}{Docker, Git, scikit-learn, PyTorch, OpenCV, MLflow, WandB, DVC, pip, Conda, UV}
+\skillRow{Applications}{Machine Learning, deep learning, computer vision, experiment design, data}
+
+% -------------------- PROFESSIONAL EXPERIENCE --------------------
+
+\section*{Professional Experience}
+
+\experienceEntry
+{Universidad Central Marta Abreu de Las Villas}
+{Jan. 2025 -- Jul. 2025}
+{Machine Learning Research Intern}
+{}
+
+\begin{itemize}
+    \item Collaborated on an Intensive Care and Emergency Medicine specialization thesis investigating the prognostic value of the leuko-glycemic index for predicting in-hospital mortality in acute stroke patients.
+    \item Tuned a recall-oriented KNN model, achieving 0.96 recall and 0.93 F2-score, and used SHAP and partial dependence analysis to identify a threshold effect on 1600--1800 values associated with decreased survival probability.
+    \item Developed an inference and explainability pipeline that combined SHAP-based feature attribution with GPT-3.5 to translate model predictions into human-readable clinical narratives.
+\end{itemize}
+
+% -------------------- PROJECTS --------------------
+
+\section*{Projects}
+
+\projectEntry
+{HBEF-2D}
+{}
+{}
+
+\begin{itemize}
+    \item Built a left ventricle ejection fraction estimator for pediatric echocardiograms that combines a segmentation backbone 2D U-Net architecture with a ResNet50 encoder pretrained on ImageNet, 
+    the area-length method for volume estimation and a Gradient Boosting regressor as a residual model to mitigate side-effects of segmentation outliers and ventricular motion inconsistencies across independent frame-level estimates;
+    achieved MAE 4.69 with dice and IoU scores of 0.917 and 0.847 vs baseline 6.42.
+    \item Published in \textit{Applied Computer Sciences in Engineering Part 2}, 12th Workshop in Engineering Applications (WEA 2025), Springer. \href{https://link.springer.com/chapter/10.1007/978-3-032-08206-0_23}{LINK}
+\end{itemize}
+
+% -------------------- EDUCATION --------------------
+
+\section*{Education}
+
+\textbf{Constructor University} $|$ Bremen, Germany
+\hfill
+Graduating Aug. 2028 \\[-1pt]
+\textit{Bachelor Degree in Software, Data and Technology}
+
+\begin{itemize}
+    \item Relevant coursework: Industrial Programming in Python, Foundations of AI with Embeddings, Linear Algebra, Core Algorithms and Data Structures
+\end{itemize}
+
+\vspace{4pt}
+
+\textbf{Universidad Central Marta Abreu de Las Villas} $|$ Villa Clara, Cuba
+\hfill
+Jan. 2024 -- Aug. 2025 \\[-1pt]
+\textit{Bachelor Degree in Computer Science, Transferred}
+
+\begin{itemize}
+    \item Relevant coursework: Mathematical Analysis, Probability, Database Systems, Numerical Analysis.
+\end{itemize}
+
+% -------------------- ACHIEVEMENTS --------------------
+
+\section*{Achievements}
+
+\textit{\textbf{Programming Competitions}}
+
+\begin{itemize}
+    \item Ranked 8th in the 2024 ICPC Caribbean Finals Qualifier among 103 teams.
+    \item Contestant in the 34th International Olympiad in Informatics, Indonesia, 2022.
+    \item Contestant in the Ibero-American Competition in Informatics and Computation, Bolivia, 2022.
+    \item Gold Medalist in the Cuba National Programming Contest, 2022.
+    \item Silver Medalist in the 26th Mexican Olympiad in Informatics, invited participant, 2021.
+\end{itemize}
+
+\end{document}
